@@ -1,6 +1,6 @@
 # Flexible Stationary Reloads
 
-<small>_Disclaimer: Research help from Claude Code (finding where the game blocks the reload); the mod itself is written by me._</small>
+<small>_Disclaimer: Research help from Claude Code (finding where the game blocks the reload), which also helped write the tests; the mod itself is written by me._</small>
 
 A mod for [HellForge](https://github.com/SkyeShade/HellForge) allowing you to perform stationary reloads in more situations: while airborne with a jump pack, while falling (not ragdolled), and while diving. It used to be in the game until Arrowhead removed it as a _"bug fix"_.
 
