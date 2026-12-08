@@ -1,7 +1,7 @@
-#include "config.hpp"
+#include "fsr_config.hpp"
 
-#include "diagnostics.hpp"
-#include "globals.hpp"
+#include "fsr_diagnostics.hpp"
+#include "fsr_globals.hpp"
 
 #include <cstddef>
 #include <filesystem>

@@ -1,9 +1,9 @@
-#include "patches.hpp"
+#include "fsr_patches.hpp"
 
-#include "addresses.hpp"
-#include "config.hpp"
-#include "diagnostics.hpp"
-#include "globals.hpp"
+#include "fsr_addresses.hpp"
+#include "fsr_config.hpp"
+#include "fsr_diagnostics.hpp"
+#include "fsr_globals.hpp"
 
 #include <cstdint>
 #include <cstring>

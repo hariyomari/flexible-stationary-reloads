@@ -1,7 +1,7 @@
-#include "diagnostics.hpp"
+#include "fsr_diagnostics.hpp"
 
-#include "addresses.hpp"
-#include "globals.hpp"
+#include "fsr_addresses.hpp"
+#include "fsr_globals.hpp"
 
 #include <cstdarg>
 #include <cstdio>

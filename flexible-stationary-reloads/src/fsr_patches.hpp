@@ -1,8 +1,8 @@
 #pragma once
 
-#include "addresses.hpp"
-#include "config.hpp"
-#include "globals.hpp"
+#include "fsr_addresses.hpp"
+#include "fsr_config.hpp"
+#include "fsr_globals.hpp"
 
 #include <cstdint>
 #include <iterator>
