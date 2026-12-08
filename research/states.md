@@ -104,15 +104,18 @@ Game build 25480438. IDA's names are for a database based at `0x6030000`, so RVA
 
 | Change                | RVA         | Original → replacement                                  | When                              |
 |-----------------------|-------------|---------------------------------------------------------|-----------------------------------|
-| blocking list         | see above   | each slot's state number                                | something is blocked (see below)  |
-| blocking states check | `0x7758B2`  | `0F 85 65 FD FF FF` → `66 0F 1F 44 00 00` (`jnz` → NOP) | nothing is blocked                |
+| blocking list         | see above   | each slot's state number                                | only one of the two is on         |
+| blocking states check | `0x7758B2`  | `0F 85 65 FD FF FF` → `66 0F 1F 44 00 00` (`jnz` → NOP) | `allow_air` and `allow_dive`      |
 | movement flag check   | `0x7758BC`  | `0F 85 5B FD FF FF` → `66 0F 1F 44 00 00` (`jnz` → NOP) | `allow_air`                       |
 | state 69 check        | `0xA7C364`  | `44 38 68 01 75 60` → `44 38 68 01 EB 60` (`jnz` → `jmp`) | `allow_air` or `allow_dive`     |
 | cancel rule           | `0x22510E0` | `14 00 00 00` → `00 00 00 00` (data)                    | `allow_air` or `allow_dive`       |
 
-The blocked states come from the settings: 101 without `allow_dive`; 98 and 97 without `allow_air`; 66 as well when
-both are off, which leaves the game's own list. The four slots get the list in order, and a list shorter than four
-repeats its first state in the rest.
+The blocked states come from the settings: 101 without `allow_dive`; 98 and 97 without `allow_air`. The four slots
+get the list in order, and a list shorter than four repeats its first state in the rest. With both on the list isn't
+checked, and with both off every site keeps the game's bytes, so the slots hold the game's own list either way.
+
+A change in the settings menu is applied while the game runs: each site is written with its replacement or back with
+its original.
 
 Not yet confirmed: whether the movement flag check and the state 69 check need patching at all. State 69 has never
 been seen in the logs.
