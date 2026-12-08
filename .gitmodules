@@ -1,3 +1,6 @@
 [submodule "flexible-stationary-reloads/src/mod-kit"]
 	path = flexible-stationary-reloads/src/mod-kit
 	url = https://github.com/hariyomari/hariyomari-mod-kit.git
+[submodule "tests/host"]
+	path = tests/host
+	url = https://github.com/hariyomari/hariyomari-mod-test-host.git
