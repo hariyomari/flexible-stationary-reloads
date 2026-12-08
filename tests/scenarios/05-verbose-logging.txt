@@ -1,0 +1,53 @@
+# Verbose logging: the logging hooks go in at the first game update after it is turned on, and stay.
+game on
+poke 775800 48 C7 44 24 68 42 00 00 00
+poke 775812 48 C7 44 24 70 62 00 00 00
+poke 775820 48 C7 44 24 78 65 00 00 00
+poke 775829 48 C7 84 24 80 00 00 00 61 00 00 00
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+load 1
+event game_loaded
+tick
+tick
+
+# On in the menu: the five hooks go in with the update that takes the Apply.
+tap insert
+quiet on
+frame
+click 1170.9 595
+click 1097.5 636.8
+quiet off
+tick
+tick
+file Local\hariyomari\flexible-stationary-reloads.ini
+
+# Off, then on again: the hooks are not put in a second time, and the game's code is not written.
+quiet on
+click 1118.7 595
+click 1097.5 636.8
+quiet off
+tick
+quiet on
+click 1170.9 595
+click 1097.5 636.8
+quiet off
+tick
+
+# The next start has it on from the file, and hooks at its first update.
+restart
+game on
+poke 775800 48 C7 44 24 68 42 00 00 00
+poke 775812 48 C7 44 24 70 62 00 00 00
+poke 775820 48 C7 44 24 78 65 00 00 00
+poke 775829 48 C7 84 24 80 00 00 00 61 00 00 00
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+load 1
+event game_loaded
+tick
+tick

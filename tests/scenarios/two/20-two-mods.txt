@@ -1,0 +1,40 @@
+# Two mods with the kit share one settings menu. DLL 2 is this mod's build under another id, so it finds the sites
+# patched by the first already and writes nothing.
+game on
+poke 775800 48 C7 44 24 68 42 00 00 00
+poke 775812 48 C7 44 24 70 62 00 00 00
+poke 775820 48 C7 44 24 78 65 00 00 00
+poke 775829 48 C7 84 24 80 00 00 00 61 00 00 00
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+load 1
+load 2
+event game_loaded
+tick
+
+# The first mod hosts the menu. The list has both pages, and the settings menu's own.
+tap insert
+frame
+
+# Apply on the first mod's page (reload in the air off) reaches only that mod.
+quiet on
+click 1118.7 509.2
+click 1097.5 636.8
+quiet off
+tick
+peek 775800 9
+peek 775812 9
+peek 775820 9
+peek 775829 12
+peek 7758B2 6
+peek 7758BC 6
+peek A7C364 6
+peek 22510E0 4
+
+# The first mod is taken out: the second hosts the menu from its next update.
+unload 1
+tick 130
+tap insert
+frame

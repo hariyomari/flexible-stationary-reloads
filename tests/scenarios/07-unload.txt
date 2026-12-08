@@ -1,0 +1,23 @@
+# Taken out of the running game: hellforge_mod_unload runs, the mod's game-thread callback and event callbacks go,
+# and its open screen closes without another call into the mod. No mod is left to host the settings menu.
+game on
+poke 775800 48 C7 44 24 68 42 00 00 00
+poke 775812 48 C7 44 24 70 62 00 00 00
+poke 775820 48 C7 44 24 78 65 00 00 00
+poke 775829 48 C7 84 24 80 00 00 00 61 00 00 00
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+load 1
+event game_loaded
+tap insert
+quiet on
+frame
+quiet off
+unload 1
+frame
+tap insert
+tick
+frame
+event game_loaded
