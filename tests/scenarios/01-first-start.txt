@@ -1,0 +1,52 @@
+# First start: there is no settings file, so the mod writes one with the defaults.
+# The game's code at the mod's eight sites, as game build 25480438 has it (research/states.md).
+game on
+poke 775800 48 C7 44 24 68 42 00 00 00
+poke 775812 48 C7 44 24 70 62 00 00 00
+poke 775820 48 C7 44 24 78 65 00 00 00
+poke 775829 48 C7 84 24 80 00 00 00 61 00 00 00
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+ls Local
+load 1
+ls Local\hariyomari
+file Local\hariyomari\flexible-stationary-reloads.ini
+ls mods
+ls mods\flexible-stationary-reloads
+
+# With both settings on the two checks, the state 69 check and the cancel rule are patched, and the blocking list is
+# left as it is.
+event game_loaded
+peek 775800 9
+peek 775812 9
+peek 775820 9
+peek 775829 12
+peek 7758B2 6
+peek 7758BC 6
+peek A7C364 6
+peek 22510E0 4
+
+# The mod hosts the settings menu from its first game update, and writes the menu's own settings then, as no
+# shared.ini is there.
+tick
+ls Local\hariyomari
+file Local\hariyomari\shared.ini
+
+# The next start reads both files, leaves them as they are and patches the same sites.
+restart
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+load 1
+event game_loaded
+tick
+ls Local\hariyomari
+file Local\hariyomari\flexible-stationary-reloads.ini
+file Local\hariyomari\shared.ini
+peek 7758B2 6
+peek 7758BC 6
+peek A7C364 6
+peek 22510E0 4

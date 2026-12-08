@@ -1,13 +1,13 @@
 BasedOnStyle: Microsoft
 AllowAllArgumentsOnNextLine: false
-AlwaysBreakTemplateDeclarations: "Yes"
 AllowShortFunctionsOnASingleLine: Inline
 AllowShortLambdasOnASingleLine: All
-BinPackArguments: false
-BinPackParameters: OnePerLine
 BraceWrapping:
   BeforeLambdaBody: true
 BreakBeforeBraces: Allman
+BreakStringLiterals: false
+BinPackArguments: false
+BinPackParameters: OnePerLine
 ColumnLimit: 100
 IndentCaseLabels: true
 InsertNewlineAtEOF: true
@@ -16,12 +16,9 @@ ReflowComments: IndentOnly
 SpaceInEmptyBraces: Block
 IncludeBlocks: Regroup
 IncludeCategories:
-  # project
-  - Regex: '^"'
+  - Regex: '^"' # project
     Priority: 1
-  # standard library
-  - Regex: "^<[a-z_]+>$"
+  - Regex: "^<[a-z_]+>$" # standard library
     Priority: 3
-  # dependencies and os
-  - Regex: "^<"
+  - Regex: "^<" # dependencies and os
     Priority: 2

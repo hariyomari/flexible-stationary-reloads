@@ -14,7 +14,7 @@ endif ()
 
 
 # Project configuration
-project(flexible-stationary-reloads VERSION 0.1.0 LANGUAGES C CXX)
+project(flexible-stationary-reloads VERSION 0.2.0 LANGUAGES C CXX)
 
 
 # C++17, C++20, C++23, C++26
@@ -24,9 +24,13 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 
 # C99, C11, C17, C23
-set(CMAKE_C_STANDARD C11)
+set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
+
+
+# Build environment
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 
 #

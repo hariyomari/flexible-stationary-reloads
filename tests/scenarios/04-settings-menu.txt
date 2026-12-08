@@ -1,0 +1,115 @@
+# The settings menu: this mod's page, the rows' cards, and Apply for each pair of the two settings, with the game's
+# code after each.
+game on
+poke 775800 48 C7 44 24 68 42 00 00 00
+poke 775812 48 C7 44 24 70 62 00 00 00
+poke 775820 48 C7 44 24 78 65 00 00 00
+poke 775829 48 C7 84 24 80 00 00 00 61 00 00 00
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+load 1
+event game_loaded
+tick
+
+# Insert opens the menu on the mod's page.
+tap insert
+frame
+
+# The cards of the three rows.
+mouse 800 509.2
+frame
+mouse 800 537.8
+frame
+mouse 800 595
+frame
+
+# Reload in the air off. Until the game's update takes the Apply, the game's code is as it was.
+quiet on
+click 1118.7 509.2
+quiet off
+mouse 1097.5 636.8
+press
+frame
+release
+frame
+peek 7758B2 6
+peek 7758BC 6
+
+# The update restores both checks and puts the jump pack's states in the blocking list. The state 69 check and the
+# cancel rule stay patched for the dive.
+tick
+frame
+peek 775800 9
+peek 775812 9
+peek 775820 9
+peek 775829 12
+peek 7758B2 6
+peek 7758BC 6
+peek A7C364 6
+peek 22510E0 4
+file Local\hariyomari\flexible-stationary-reloads.ini
+
+# Reload while diving off too: every site is the game's again.
+quiet on
+click 1118.7 537.8
+click 1097.5 636.8
+quiet off
+tick
+peek 775800 9
+peek 775812 9
+peek 775820 9
+peek 775829 12
+peek 7758B2 6
+peek 7758BC 6
+peek A7C364 6
+peek 22510E0 4
+
+# Reload in the air on with diving off: the list holds only the dive's state, and the movement flag check is patched.
+quiet on
+click 1170.9 509.2
+click 1097.5 636.8
+quiet off
+tick
+peek 775800 9
+peek 775812 9
+peek 775820 9
+peek 775829 12
+peek 7758B2 6
+peek 7758BC 6
+peek A7C364 6
+peek 22510E0 4
+
+# An Apply with nothing changed isn't taken: the button stays dark, and nothing is written.
+quiet on
+click 1097.5 636.8
+quiet off
+tick
+
+# Defaults, then Apply: both on again, as at the start.
+quiet on
+click 1020.5 636.8
+quiet off
+frame
+quiet on
+click 1097.5 636.8
+quiet off
+tick
+frame
+peek 775800 9
+peek 775812 9
+peek 775820 9
+peek 775829 12
+peek 7758B2 6
+peek 7758BC 6
+peek A7C364 6
+peek 22510E0 4
+file Local\hariyomari\flexible-stationary-reloads.ini
+
+# Close.
+quiet on
+click 1165.7 636.8
+quiet off
+frame
+frame

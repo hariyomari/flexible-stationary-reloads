@@ -1,0 +1,78 @@
+# The settings file of 0.1.0 is still in the mods folder: its settings are copied into the new file at every start,
+# and the menu says so.
+game on
+poke 775800 48 C7 44 24 68 42 00 00 00
+poke 775812 48 C7 44 24 70 62 00 00 00
+poke 775820 48 C7 44 24 78 65 00 00 00
+poke 775829 48 C7 84 24 80 00 00 00 61 00 00 00
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+write mods\flexible-stationary-reloads.ini
+# Flexible Stationary Reloads
+
+# allow_air: Allows stationary reloads while in the air (jump pack and falling)
+# allow_dive: Allows stationary reloads while diving
+allow_air = off
+allow_dive = on
+
+# Logs every reload step and character state change
+verbose_logging = off
+END
+load 1
+file Local\hariyomari\flexible-stationary-reloads.ini
+event game_loaded
+peek 775800 9
+peek 775812 9
+peek 775820 9
+peek 775829 12
+peek 7758B2 6
+peek 7758BC 6
+peek A7C364 6
+peek 22510E0 4
+tick
+
+# The menu shows the note about the old file under the rows.
+tap insert
+frame
+
+# A change in the menu is saved, but the next start copies the old file over it again.
+quiet on
+click 1170.9 460.3
+click 1097.5 685.8
+quiet off
+tick
+file Local\hariyomari\flexible-stationary-reloads.ini
+restart
+game on
+poke 775800 48 C7 44 24 68 42 00 00 00
+poke 775812 48 C7 44 24 70 62 00 00 00
+poke 775820 48 C7 44 24 78 65 00 00 00
+poke 775829 48 C7 84 24 80 00 00 00 61 00 00 00
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+load 1
+file Local\hariyomari\flexible-stationary-reloads.ini
+file mods\flexible-stationary-reloads.ini
+
+# With the old file deleted the settings file is read as it is, and the note is gone.
+restart
+game on
+poke 775800 48 C7 44 24 68 42 00 00 00
+poke 775812 48 C7 44 24 70 62 00 00 00
+poke 775820 48 C7 44 24 78 65 00 00 00
+poke 775829 48 C7 84 24 80 00 00 00 61 00 00 00
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+delete mods\flexible-stationary-reloads.ini
+load 1
+event game_loaded
+tick
+file Local\hariyomari\flexible-stationary-reloads.ini
+tap insert
+frame

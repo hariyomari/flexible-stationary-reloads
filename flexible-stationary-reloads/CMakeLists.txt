@@ -1,6 +1,5 @@
 include($ENV{HELLFORGE}/app/sdk/cmake/HellForgeMod.cmake)
-hellforge_add_mod(flexible-stationary-reloads
-        "src/main.cpp"
-        "src/patches.cpp"
-        "src/diagnostics.cpp"
-        "src/config.cpp")
+
+# Every .cpp under src, the kit included, as HellForge takes them
+file(GLOB_RECURSE sources CONFIGURE_DEPENDS "src/*.cpp")
+hellforge_add_mod(flexible-stationary-reloads ${sources})
