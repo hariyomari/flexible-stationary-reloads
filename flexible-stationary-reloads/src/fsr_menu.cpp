@@ -2,6 +2,7 @@
 
 #include "fsr_schema.hpp"
 #include "fsr_settings.hpp"
+#include "mod-kit/hmk_coop.hpp"
 #include "mod-kit/hmk_page.hpp"
 
 namespace
@@ -24,13 +25,13 @@ void add()
     hmk::page::add(kPage);
 }
 
-void publish()
+void publish(const hmk::coop::Lobby& lobby)
 {
     hmk::page::publish(&settings::own,
-                       &settings::own,
+                       &settings::inForce,
                        {
-                           .hostOn = false,
-                           .hosting = false,
+                           .hostOn = lobby.hostOn,
+                           .hosting = lobby.hosting,
                            .legacy = settings::oldFile,
                        });
 }

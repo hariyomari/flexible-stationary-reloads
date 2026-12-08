@@ -5,12 +5,15 @@
 #include "fsr_schema.hpp"
 #include "fsr_settings.hpp"
 #include "mod-kit/hmk.hpp"
+#include "mod-kit/hmk_coop.hpp"
 #include "mod-kit/hmk_settings.hpp"
 
 #include <hellforge_mod.h>
+#include <windows.h>
 
 #include <atomic>
 #include <cstdint>
+#include <cstring>
 
 using globals::hfApi;
 using globals::hfGame;
@@ -26,13 +29,14 @@ enum class Game : uint8_t
     Patched,
 };
 
+constexpr ULONGLONG kFollowEveryMs = 250;
+
 // set at the end of gameLoaded; tick waits for it
 std::atomic<Game> gGame{Game::Loading};
 bool gTicking = false;
 
-void logSettings(const char* what)
+void logSettings(const char* what, const settings::Settings& s)
 {
-    const settings::Settings& s = settings::own;
     hmk::log("%s: allow_air=%s allow_dive=%s verbose_logging=%s",
              what,
              s.allowAir ? "on" : "off",
@@ -42,7 +46,7 @@ void logSettings(const char* what)
 
 void patch()
 {
-    const patches::Result result = patches::apply(settings::own);
+    const patches::Result result = patches::apply(settings::inForce);
     if (!result.success)
         hmk::log("not fully patched: %d of %d sites are as the settings want them",
                  result.count,
@@ -68,13 +72,37 @@ void gameLoaded(HfMod* mod, HfEvent event, void* user)
     }
 
     patch();
-    logSettings("settings");
+    logSettings("settings", settings::inForce);
 
     // tick does this when there is one
     if (!gTicking)
         diagnostics::setVerbose(settings::own.verboseLogging != 0);
 
     gGame = Game::Patched;
+}
+
+void follow(const Game game, const bool applied)
+{
+    static hmk::coop::Lobby shown{};
+
+    settings::Settings wanted;
+    const hmk::coop::Lobby lobby = hmk::coop::sync(settings::kSchema, &settings::own, &wanted);
+
+    const bool changed = std::memcmp(&wanted, &settings::inForce, sizeof(wanted)) != 0;
+    if (changed)
+    {
+        settings::inForce = wanted;
+        if (lobby.hostOn)
+            logSettings("co-op: in force", settings::inForce);
+        if (game == Game::Patched)
+            patch();
+    }
+
+    if (applied || changed || lobby.hosting != shown.hosting || lobby.hostOn != shown.hostOn)
+    {
+        shown = lobby;
+        menu::publish(lobby);
+    }
 }
 
 void tick()
@@ -84,18 +112,23 @@ void tick()
         return;
 
     settings::Settings asked;
-    if (menu::take(asked))
+    const bool applied = menu::take(asked);
+    if (applied)
     {
         hmk::settings::clamp(settings::kSchema, &asked);
         settings::own = asked;
 
         logSettings(settings::write() ? "settings menu: applied and saved"
-                                      : "settings menu: applied (not saved)");
+                                      : "settings menu: applied (not saved)",
+                    settings::own);
+    }
 
-        if (game == Game::Patched)
-            patch();
-
-        menu::publish();
+    static ULONGLONG followed = 0;
+    const ULONGLONG now = GetTickCount64();
+    if (applied || now - followed >= kFollowEveryMs)
+    {
+        followed = now;
+        follow(game, applied);
     }
 
     if (game == Game::Patched)
@@ -122,7 +155,7 @@ extern "C" HF_MOD_EXPORT int hellforge_mod_init(const HfApi* api, HfMod* mod)
 
     settings::load();
     menu::add();
-    menu::publish();
+    menu::publish({});
 
     gTicking = hmk::onTick(tick);
     if (!gTicking)

@@ -27,8 +27,10 @@ inline constexpr hmk::settings::Setting kSettings[] = {
         .key = "allow_air",
         .kind = hmk::settings::Kind::Toggle,
         .offset = offsetof(Settings, allowAir),
+        .flags = hmk::settings::kHostShared,
         .comment = "allow_air: Allows stationary reloads while in the air (jump pack and falling)\n"
-                   "allow_dive: Allows stationary reloads while diving",
+                   "allow_dive: Allows stationary reloads while diving\n"
+                   "In co-op everyone has the host's two.",
         .group = "stationary reloads",
         .label = "reload in the air",
         .tip =
@@ -39,6 +41,7 @@ inline constexpr hmk::settings::Setting kSettings[] = {
         .key = "allow_dive",
         .kind = hmk::settings::Kind::Toggle,
         .offset = offsetof(Settings, allowDive),
+        .flags = hmk::settings::kHostShared,
         .label = "reload while diving",
         .tip = "allows stationary reloads while diving.",
     },

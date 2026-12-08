@@ -5,7 +5,8 @@
 namespace settings
 {
 extern Settings own;
-extern bool oldFile; // mods\flexible-stationary-reloads.ini is still there
+extern Settings inForce; // own, with the host's allow_air and allow_dive while joined
+extern bool oldFile;     // mods\flexible-stationary-reloads.ini is still there
 
 // reads %LOCALAPPDATA%\hariyomari\flexible-stationary-reloads.ini
 void load();

@@ -11,11 +11,13 @@ static_assert(sizeof(Settings) <= hmk::settings::kSettingsMax);
 static_assert(std::has_unique_object_representations_v<Settings>, "Settings has padding");
 
 Settings own = kDefaults;
+Settings inForce = kDefaults;
 bool oldFile = false;
 
 void load()
 {
     oldFile = hmk::settings::load(kSchema, &own).legacy;
+    inForce = own;
 }
 
 bool write()
