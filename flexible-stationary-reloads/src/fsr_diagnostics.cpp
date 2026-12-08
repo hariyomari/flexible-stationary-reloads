@@ -3,8 +3,8 @@
 #include "fsr_addresses.hpp"
 #include "fsr_globals.hpp"
 
-#include <cstdarg>
-#include <cstdio>
+#include <atomic>
+#include <cstdint>
 
 using globals::hfApi;
 using globals::hfGame;
@@ -24,12 +24,18 @@ StartReloadFn gStartReloadOriginal = nullptr;
 EndReloadFn gEndReloadOriginal = nullptr;
 CanReloadFn gCanReloadOriginal = nullptr;
 
+std::atomic<bool> gVerbose{false};
+bool gHooksTried = false;
+
 char statesChangedDetour(const int64_t stateBlock, const uint64_t* changed, const uint8_t added)
 {
-    for (int word = 0; word < 3; ++word)
-        for (int bit = 0; bit < 64; ++bit)
-            if (changed[word] & (1ULL << bit))
-                hfApi->log(hfMod, "state %d %s", word * 64 + bit, added ? "ON" : "off");
+    if (gVerbose)
+    {
+        for (int word = 0; word < 3; ++word)
+            for (int bit = 0; bit < 64; ++bit)
+                if (changed[word] & (1ULL << bit))
+                    hfApi->log(hfMod, "state %d %s", word * 64 + bit, added ? "ON" : "off");
+    }
     return gStatesChangedOriginal(stateBlock, changed, added);
 }
 
@@ -39,10 +45,11 @@ bool requestReloadDetour(const int64_t component)
 
     const bool result = gRequestReloadOriginal(component);
 
-    hfApi->log(hfMod,
-               "request reload, result=%d, called from game.dll+0x%llX",
-               result,
-               static_cast<unsigned long long>(caller));
+    if (gVerbose)
+        hfApi->log(hfMod,
+                   "request reload, result=%d, called from game.dll+0x%llX",
+                   result,
+                   static_cast<unsigned long long>(caller));
 
     return result;
 }
@@ -53,12 +60,13 @@ char startReloadDetour(const int64_t component, const uint32_t weapon, const cha
 
     const char result = gStartReloadOriginal(component, weapon, a3);
 
-    hfApi->log(hfMod,
-               "start reload, weapon=%u -> %d, a3=%d, called from game.dll+0x%llX",
-               weapon,
-               result,
-               a3,
-               static_cast<unsigned long long>(caller));
+    if (gVerbose)
+        hfApi->log(hfMod,
+                   "start reload, weapon=%u -> %d, a3=%d, called from game.dll+0x%llX",
+                   weapon,
+                   result,
+                   a3,
+                   static_cast<unsigned long long>(caller));
 
     return result;
 }
@@ -66,19 +74,23 @@ char startReloadDetour(const int64_t component, const uint32_t weapon, const cha
 int64_t endReloadDetour(const int64_t handler, const char a2, const int64_t a3)
 {
     const uintptr_t caller = reinterpret_cast<uintptr_t>(__builtin_return_address(0)) - hfGame;
-    hfApi->log(hfMod,
-               "end/cancel reload, a2=%d, called from game.dll+0x%llX",
-               a2,
-               static_cast<unsigned long long>(caller));
 
-    if (a2 == 1 && a3 != 0)
+    if (gVerbose)
     {
-        const uint64_t* changed = reinterpret_cast<const uint64_t*>(a3);
         hfApi->log(hfMod,
-                   "  changed states: %016llX %016llX %016llX",
-                   static_cast<unsigned long long>(changed[0]),
-                   static_cast<unsigned long long>(changed[1]),
-                   static_cast<unsigned long long>(changed[2]));
+                   "end/cancel reload, a2=%d, called from game.dll+0x%llX",
+                   a2,
+                   static_cast<unsigned long long>(caller));
+
+        if (a2 == 1 && a3 != 0)
+        {
+            const uint64_t* changed = reinterpret_cast<const uint64_t*>(a3);
+            hfApi->log(hfMod,
+                       "  changed states: %016llX %016llX %016llX",
+                       static_cast<unsigned long long>(changed[0]),
+                       static_cast<unsigned long long>(changed[1]),
+                       static_cast<unsigned long long>(changed[2]));
+        }
     }
 
     return gEndReloadOriginal(handler, a2, a3);
@@ -89,28 +101,12 @@ bool canReloadDetour(const int64_t component, const uint32_t weapon, const char 
     const bool result = gCanReloadOriginal(component, weapon, a3, a4);
 
     static int lastResult = -1;
-    if (a3 == 0 && a4 == 0 && result != lastResult)
+    if (gVerbose && a3 == 0 && a4 == 0 && result != lastResult)
     {
         hfApi->log(hfMod, "can reload? weapon=%u -> %d", weapon, result);
         lastResult = result;
     }
     return result;
-}
-} // namespace
-
-namespace diagnostics
-{
-void log(const LogLevel logLevel, const char* fmt, ...)
-{
-    char message[1024];
-    {
-        va_list args;
-        va_start(args, fmt);
-        vsnprintf(message, sizeof(message), fmt, args);
-        va_end(args);
-    }
-
-    hfApi->log(hfMod, "%s", message);
 }
 
 void installHooks()
@@ -144,5 +140,23 @@ void installHooks()
                     reinterpret_cast<void*>(startReloadDetour),
                     reinterpret_cast<void**>(&gStartReloadOriginal)) != 0)
         hfApi->log(hfMod, "start reload?: could not hook");
+}
+} // namespace
+
+namespace diagnostics
+{
+void setVerbose(const bool on)
+{
+    if (on == gVerbose)
+        return;
+
+    if (on && !gHooksTried)
+    {
+        gHooksTried = true;
+        installHooks();
+    }
+
+    gVerbose = on;
+    hfApi->log(hfMod, "verbose logging %s", on ? "on" : "off");
 }
 } // namespace diagnostics

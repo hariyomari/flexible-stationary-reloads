@@ -1,15 +1,7 @@
 #pragma once
 
-#include <cstdint>
-
 namespace diagnostics
 {
-enum class LogLevel : uint8_t
-{
-    Info,
-    Debug
-};
-
-void log(LogLevel logLevel, const char* fmt, ...) __attribute__((format(printf, 2, 3)));
-void installHooks();
+// the hooks go in the first time it's on, and stay
+void setVerbose(bool on);
 } // namespace diagnostics

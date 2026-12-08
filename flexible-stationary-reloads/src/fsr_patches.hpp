@@ -1,11 +1,8 @@
 #pragma once
 
-#include "fsr_addresses.hpp"
-#include "fsr_config.hpp"
-#include "fsr_globals.hpp"
+#include "fsr_schema.hpp"
 
 #include <cstdint>
-#include <iterator>
 
 namespace patches
 {
@@ -16,5 +13,9 @@ struct Result
     uint8_t expected;
 };
 
-Result apply(const config::Config& config);
+// true when every site holds the game's bytes
+bool verify();
+
+// patches or restores every site to match the settings
+Result apply(const settings::Settings& settings);
 } // namespace patches
