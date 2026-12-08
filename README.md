@@ -2,18 +2,18 @@
 
 <small>_Disclaimer: Research help from Claude Code (finding where the game blocks the reload), which also helped write the tests; the mod itself is written by me._</small>
 
-A mod for [HellForge](https://github.com/SkyeShade/HellForge) allowing you to perform stationary reloads in more situations: while airborne with a jump pack, while falling (not ragdolled), and while diving. It used to be in the game until Arrowhead removed it as a _"bug fix"_.
+A mod for [HellForge](https://github.com/SkyeShade/HellForge) allowing you to perform stationary reloads in more situations: while airborne with a jump pack or hover pack, while falling (not ragdolled), and while diving. It used to be in the game until Arrowhead removed it as a _"bug fix"_.
 
 **Requires HellForge 0.5.0-beta or later, for game build 25480438.**
 
 ## Preview
 
 <p>
-  <img src="assets/demo/mg-jump-pack.gif" width="560">
+  <img src="assets/mg-jump-pack.gif" width="560">
 </p>
 
 <p>
-  <img src="assets/demo/autocannon-dive.gif" width="560">
+  <img src="assets/autocannon-dive.gif" width="560">
 </p>
 
 ## Installation
@@ -35,6 +35,8 @@ The situations that are allowed can be configured in the settings (see [Settings
 
 Press Insert in the game to open the settings. Change what you like and press APPLY.
 
+<img src="assets/settings-menu.png" width="450">
+
 In co-op, the settings marked Shared below (with a crown in the menu) use the host's value for everyone in the lobby.
 
 The settings are saved in `flexible-stationary-reloads.ini` in the `userdata\environment\Local\hariyomari` folder inside the folder HellForge is installed in, `%USERPROFILE%\Documents\HellForge\userdata\environment\Local\hariyomari` by default.
@@ -43,7 +45,7 @@ The list on the left of the menu has an entry for each mod that uses it. Its SET
 
 | Setting           | Default | Shared | Description                                                                                                |
 | ----------------- | ------- | ------ | ---------------------------------------------------------------------------------------------------------- |
-| `allow_air`       | `on`    | yes    | Allows stationary reloads while airborne with a jump pack.                                                 |
+| `allow_air`       | `on`    | yes    | Allows stationary reloads while airborne with a jump pack or hover pack.                                   |
 | `allow_dive`      | `on`    | yes    | Allows stationary reloads while diving.                                                                    |
 | `verbose_logging` | `off`   | no     | Writes every reload step and character state change to the mod's log. Only useful for reporting a problem. |
 
