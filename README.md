@@ -4,7 +4,7 @@
 
 A mod for [HellForge](https://github.com/SkyeShade/HellForge) allowing you to perform stationary reloads in more situations: while airborne with a jump pack, while falling (not ragdolled), and while diving. It used to be in the game until Arrowhead removed it as a _"bug fix"_.
 
-**Requires HellForge 0.4.0-beta or later. Built and tested on HellForge 0.5.0-beta, for game build 25480438.**
+**Requires HellForge 0.5.0-beta or later, for game build 25480438.**
 
 ## Preview
 
@@ -33,21 +33,11 @@ The situations that are allowed can be configured in the settings (see [Settings
 
 ## Settings
 
-The settings are in `flexible-stationary-reloads.ini` in your HellForge `mods` folder, which is `%USERPROFILE%\Documents\HellForge\mods` with the default install location.
+Press Insert in the game to open the settings. Change what you like and press APPLY. The change takes effect at once, without restarting the game.
 
-HellForge's sandbox (on by default) doesn't let mods create files, so you make the settings file yourself from the template that comes with the mod. Close the game first.
+The settings are saved in `flexible-stationary-reloads.ini` in the `userdata\environment\Local\hariyomari` folder inside the folder HellForge is installed in, `%USERPROFILE%\Documents\HellForge\userdata\environment\Local\hariyomari` by default.
 
-1. Open the folder HellForge is installed in, then its `mods` folder.
-
-   <img src="assets/settings-tutorial/step1.png" width="600">
-
-2. Open the mod's zip, which is also in this `mods` folder. Its name depends on where you downloaded it. Copy `flexible-stationary-reloads.template.ini` from there into the `mods` folder. Rename the copy to `flexible-stationary-reloads.ini`, and it should now sit beside the mod's zip.
-
-   <img src="assets/settings-tutorial/step2.png" width="600">
-
-3. Open `flexible-stationary-reloads.ini` with a text editor, change a value and save. Changes apply the next time the game starts.
-
-With the sandbox off, the mod creates `flexible-stationary-reloads.ini` with the defaults the first time the game starts with the mod switched on, and you can skip step 2.
+The list on the left of the menu has an entry for each mod that uses it. Its SETTINGS MENU entry has the keys that open the menu and the menu's size. Those two are saved in `shared.ini` in the same folder.
 
 | Setting           | Default | Description                                                                                                |
 | ----------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
@@ -57,17 +47,37 @@ With the sandbox off, the mod creates `flexible-stationary-reloads.ini` with the
 
 Falling (off a ledge, for example) is allowed while either setting is on. With both off, the mod changes nothing, and reloads work as in the game without it.
 
+### Upgrading from 0.1.0
+
+If you made `flexible-stationary-reloads.ini` in your HellForge `mods` folder for 0.1.0, delete it and use the settings menu instead. Start the game once first if you want to keep your old settings.
+
 ## Troubleshooting
 
-### The settings file isn't there
+### My changes in the menu are gone after a restart
 
-HellForge's sandbox (on by default) stops the mod from making it, so you copy it from the template yourself. The steps are under [Settings](#settings).
+You still have `flexible-stationary-reloads.ini` from 0.1.0 in your HellForge `mods` folder, and it replaces your settings each time the game starts. Delete it.
+
+### The settings menu doesn't open
+
+Another program or mod may use the same key. With the game closed, change `menu_key` in `shared.ini` (see [Settings](#settings)), for example to `Ctrl+Shift+M` or `F7`.
 
 ### The game is stuck at "build mods"
 
 The first time the game starts with a mod that is built from source, HellForge downloads its compiler. This can take a few minutes, and only happens once.
 
+### Something else is wrong
+
+Open an issue on [GitHub](https://github.com/hariyomari/flexible-stationary-reloads/issues) and say what happened. If you can, turn `verbose_logging` on and make it happen again first. Attach `mod-hariyomari.flexible-stationary-reloads.log` and `modloader.log` from the session it happened in. They are in the `game` folder of the newest folder in `logs\sessions`, inside the folder HellForge is installed in.
+
 ## Building
+
+The kit the mod shares with other mods is a git submodule in `flexible-stationary-reloads/src/mod-kit`, so clone with submodules:
+
+```sh
+git clone --recurse-submodules https://github.com/hariyomari/flexible-stationary-reloads
+```
+
+In a clone you already have, run `git submodule update --init`. Without it the `mod-kit` folder is empty and the mod won't build.
 
 HellForge builds the mod from its source when the game starts, so you don't need to build anything to play. To make the release zip yourself, run `scripts\package.bat` (or `scripts/package.sh`) with your HellForge folder:
 
