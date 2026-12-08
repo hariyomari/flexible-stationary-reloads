@@ -14,7 +14,7 @@ endif ()
 
 
 # Project configuration
-project(flexible-stationary-reloads VERSION 0.1.0 LANGUAGES C CXX)
+project(flexible-stationary-reloads VERSION 0.2.0 LANGUAGES C CXX)
 
 
 # C++17, C++20, C++23, C++26

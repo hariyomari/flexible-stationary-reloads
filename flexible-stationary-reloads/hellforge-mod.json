@@ -2,7 +2,7 @@
   "format": 1,
   "id": "hariyomari.flexible-stationary-reloads",
   "name": "Flexible Stationary Reloads",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "hariyomari",
   "description": "Allows stationary reloads in more situations: while airborne with a jump pack, while falling, and while diving. It used to be in the game until Arrowhead removed it as a \"bug fix\". Press Insert to open settings.",
   "url": "https://github.com/hariyomari/flexible-stationary-reloads",
