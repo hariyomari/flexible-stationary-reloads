@@ -1,0 +1,101 @@
+# Co-op: the host's reload in the air and reload while diving are everyone's. Verbose logging stays each player's own.
+game on
+poke 775800 48 C7 44 24 68 42 00 00 00
+poke 775812 48 C7 44 24 70 62 00 00 00
+poke 775820 48 C7 44 24 78 65 00 00 00
+poke 775829 48 C7 84 24 80 00 00 00 61 00 00 00
+poke 7758B2 0F 85 65 FD FF FF
+poke 7758BC 0F 85 5B FD FF FF
+poke A7C364 44 38 68 01 75 60
+poke 22510E0 14 00 00 00
+load 1
+event game_loaded
+tick
+
+# Hosting: this machine's two settings go into the mod's shared table, once.
+session host 1
+time +250
+tick
+time +250
+tick
+
+# A change in the menu (reload while diving off) is shared with the update that takes it. The crown's card says the
+# setting is everyone's.
+tap insert
+quiet on
+frame
+click 1118.7 537.8
+click 1097.5 636.8
+quiet off
+tick
+mouse 923.4 538.2
+frame
+
+# The shared table refuses the next change: it is tried again 5 s later.
+share_refuse on
+quiet on
+click 1170.9 537.8
+click 1097.5 636.8
+quiet off
+tick
+time +250
+tick
+share_refuse off
+time +5000
+tick
+
+# Joined to a host with both off: the host's row puts the game's own code back, though this machine's file keeps both
+# on. The two rows show the host's values and take no click.
+session joiner 2 Host
+share 54534F484B4D48 484D43313B26470E0000
+time +250
+tick
+peek 7758B2 6
+peek 7758BC 6
+peek A7C364 6
+peek 22510E0 4
+frame
+quiet on
+click 1170.9 509.2
+quiet off
+frame
+file Local\hariyomari\flexible-stationary-reloads.ini
+
+# The host turns reload in the air on: this machine follows at its next look, 250 ms on.
+share 54534F484B4D48 484D43313B26470E0100
+tick
+time +250
+tick
+peek 775800 9
+peek 7758B2 6
+peek 7758BC 6
+
+# Verbose logging is this machine's own while joined.
+quiet on
+click 1170.9 595
+click 1097.5 636.8
+quiet off
+tick
+
+# A row of another version of the mod (another mark) isn't used, and neither is one of another size.
+share 54534F484B4D48 484D4331000000000101
+time +250
+tick
+share 54534F484B4D48 484D43313B26470E010100
+time +250
+tick
+
+# The row is gone, then the lobby: this machine's own settings apply again.
+share 54534F484B4D48 484D43313B26470E0100
+time +250
+tick
+share 54534F484B4D48
+time +250
+tick
+session solo 3
+time +250
+tick
+peek 7758B2 6
+peek 7758BC 6
+peek A7C364 6
+peek 22510E0 4
