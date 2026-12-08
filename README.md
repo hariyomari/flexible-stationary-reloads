@@ -33,7 +33,7 @@ The situations that are allowed can be configured in the settings (see [Settings
 
 ## Settings
 
-Press Insert in the game to open the settings. Change what you like and press APPLY. The change takes effect at once, without restarting the game.
+Press Insert in the game to open the settings. Change what you like and press APPLY.
 
 The settings are saved in `flexible-stationary-reloads.ini` in the `userdata\environment\Local\hariyomari` folder inside the folder HellForge is installed in, `%USERPROFILE%\Documents\HellForge\userdata\environment\Local\hariyomari` by default.
 
