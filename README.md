@@ -35,15 +35,17 @@ The situations that are allowed can be configured in the settings (see [Settings
 
 Press Insert in the game to open the settings. Change what you like and press APPLY.
 
+In co-op, the settings marked Shared below (with a crown in the menu) use the host's value for everyone in the lobby.
+
 The settings are saved in `flexible-stationary-reloads.ini` in the `userdata\environment\Local\hariyomari` folder inside the folder HellForge is installed in, `%USERPROFILE%\Documents\HellForge\userdata\environment\Local\hariyomari` by default.
 
 The list on the left of the menu has an entry for each mod that uses it. Its SETTINGS MENU entry has the keys that open the menu and the menu's size. Those two are saved in `shared.ini` in the same folder.
 
-| Setting           | Default | Description                                                                                                |
-| ----------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
-| `allow_air`       | `on`    | Allows stationary reloads while airborne with a jump pack.                                                 |
-| `allow_dive`      | `on`    | Allows stationary reloads while diving.                                                                    |
-| `verbose_logging` | `off`   | Writes every reload step and character state change to the mod's log. Only useful for reporting a problem. |
+| Setting           | Default | Shared | Description                                                                                                |
+| ----------------- | ------- | ------ | ---------------------------------------------------------------------------------------------------------- |
+| `allow_air`       | `on`    | yes    | Allows stationary reloads while airborne with a jump pack.                                                 |
+| `allow_dive`      | `on`    | yes    | Allows stationary reloads while diving.                                                                    |
+| `verbose_logging` | `off`   | no     | Writes every reload step and character state change to the mod's log. Only useful for reporting a problem. |
 
 Falling (off a ledge, for example) is allowed while either setting is on. With both off, the mod changes nothing, and reloads work as in the game without it.
 
